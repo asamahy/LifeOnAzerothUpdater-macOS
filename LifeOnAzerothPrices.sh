@@ -34,7 +34,7 @@ REGIONS=(us eu kr tw)
 
 typeset -A S ST KV
 typeset -a PPATHS PNAMES
-RESULT='' KIND='' EFF_REGION='' EFF_RS='' ASKED=0 STATUS_CACHE=''
+RESULT='' KIND='' EFF_REGION='' EFF_RS='' WHEN='' ASKED=0 STATUS_CACHE=''
 
 # ---------------------------------------------------------------- settings
 
@@ -284,6 +284,7 @@ _update() {
   # <-> is a zsh numeric range glob. <x-y> matches any integer from x to y, and leaving both out matches any non-negative integer (one or more digits, no sign, no decimals).
   # So [[ $latest == <-> ]] is true only when $latest is purely digits, such as 1765459200. It's false for an empty string, -5, 12.5, or abc.
   if [[ $latest == <-> ]]; then when=$(strftime '%a %H:%M' $latest); else when=$(strftime '%a %H:%M' $EPOCHSECONDS); fi
+  WHEN=$when
   KIND=installed
   RESULT="New prices: ${(U)region} ${SETS[$(( rs + 1 ))]}, from $when. Type /reload in game."
   return 0
@@ -503,7 +504,7 @@ run_loop() {
           installed)
             state=ok; last_ok=$last_run; msg=''; last_err=''
             log_msg "$RESULT"
-            notify_ok "Prices updated: ${(U)EFF_REGION} ${SETS[$(( EFF_RS + 1 ))]}. Type /reload in game."
+            notify_ok "Prices updated: ${(U)EFF_REGION} ${SETS[$(( EFF_RS + 1 ))]}, from $WHEN. Type /reload in game."
             next=$(( last_run + interval * 60 + RANDOM % 181 )) ;;
           uptodate)
             state=ok; last_ok=$last_run; msg=''; last_err=''
