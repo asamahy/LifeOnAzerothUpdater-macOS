@@ -315,7 +315,7 @@ drain_notifications() {
   local tmp="$NQUEUE.$$" line
   mv -f "$NQUEUE" "$tmp" 2>/dev/null || return 0
   while IFS= read -r line || [[ -n $line ]]; do
-    [[ -n "${line}" ]] && print -r -- "NOTIFICATION:${line}"
+    [[ -n "${line}" ]] && print -r -- "NOTIFICATION:Life on Azeroth Updater|${line}"
   done < "$tmp"
   rm -f "$tmp"
   return 0
